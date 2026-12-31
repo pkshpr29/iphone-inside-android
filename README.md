@@ -1,6 +1,6 @@
 # iPhone Inside Android
 
-### Don't switch to iPhone just because your kids did.
+### Don't switch to iPhone just because your kids did. A $20 self-hosted solution using hardware you may already own.
 
 > Your Android stays in your pocket.
 > Your iPhone stays at home.
@@ -15,6 +15,20 @@ The primary motivation is to help Android parents
 manage native Apple Screen Time restrictions without
 switching to an iPhone, purchasing a Mac, or subscribing
 to third-party parental control services.
+
+## Built for Just $20
+
+The initial working prototype required approximately
+$20 in additional hardware purchases:
+
+- Apple Lightning Digital AV Adapter
+- HDMI-to-USB capture adapter
+
+The existing iPhone, Linux host, power supply and
+other available accessories were reused.
+
+No Mac Mini, paid remote desktop software, commercial
+KVM appliance or parental control subscription was required.
 
 ## Features
 
@@ -63,6 +77,30 @@ not require purchasing a Mac Mini or Raspberry Pi.
 
 Proxmox is the tested deployment platform, but the
 architecture is not inherently dependent on Proxmox.
+
+## Deployment Options
+
+A dedicated homelab or Proxmox server is not mandatory.
+
+| Platform | Status |
+| --- | --- |
+| Proxmox with Ubuntu VM | Tested |
+| Raspberry Pi 5 | Planned compatibility testing |
+| Raspberry Pi 4 | Potentially compatible |
+| Bare-metal Ubuntu or Debian | Potentially compatible |
+| Existing Linux Mini PC | Potentially compatible |
+
+A Raspberry Pi provides an alternative for users
+who do not already operate a dedicated Linux server.
+
+The host requires compatible Bluetooth Classic (BR/EDR)
+support, USB video capture support and Linux.
+
+Additional hardware costs apply if a Raspberry Pi
+or another Linux host needs to be purchased.
+
+The initial prototype was validated on Proxmox.
+Other deployment platforms require further testing.
 
 ## Technology Stack
 
