@@ -38,7 +38,133 @@ provides keyboard and mouse interaction.
 
 ```mermaid
 flowchart LR
-    A[Android / Laptop] <-->|HTTPS / VPN| B[Linux Host]
-    B -->|Bluetooth HID| C[iPhone]
-    C -->|HDMI| D[USB Capture Adapter]
-    D --> B
+    A["Android / Laptop"] <-->|HTTPS / VPN| B["Linux Host"]
+    B -->|Bluetooth HID| C["iPhone"]
+    C -->|HDMI| D["USB Capture Adapter"]
+    D -->|USB Video| B
+```
+
+## Hardware Requirements
+
+| Component | Tested Hardware |
+| --- | --- |
+| Apple device | iPhone 13 |
+| Display adapter | Apple Lightning Digital AV Adapter |
+| Video capture | MACROSILICON 345f:2109 HDMI-to-USB |
+| Linux host | HP Elite Mini 600 G9 |
+| Bluetooth | Intel Wi-Fi 6E AX211 Bluetooth |
+| Hypervisor | Proxmox VE |
+| Guest OS | Ubuntu 24.04 LTS |
+| VM resources | 2 vCPU, 2 GB RAM, 20 GB disk |
+| Android client | Google Pixel 9 Pro XL |
+
+The solution reuses existing infrastructure and does
+not require purchasing a Mac Mini or Raspberry Pi.
+
+Proxmox is the tested deployment platform, but the
+architecture is not inherently dependent on Proxmox.
+
+## Technology Stack
+
+- Python and Flask
+- Gunicorn and Nginx
+- HTML, CSS and JavaScript
+- Progressive Web App (PWA)
+- Linux BlueZ and Bluetooth HID
+- V4L2 and uStreamer
+- systemd socket activation
+- Let's Encrypt TLS
+- WireGuard VPN
+
+## Performance Optimization
+
+| Metric | Original | Optimized |
+| --- | --- | --- |
+| Video resolution | 1080p | 720p |
+| Frame rate | 30 FPS | 10 FPS |
+| Measured bandwidth | 31.5 Mbps | 4.9 Mbps |
+| Video capture | Continuous | On demand |
+
+The optimized configuration reduces measured
+streaming bandwidth by approximately 84%.
+
+Video capture starts automatically when the remote
+application is accessed and stops during idle periods.
+
+Bluetooth remains available continuously, with
+automatic reconnection when required.
+
+## Use Cases
+
+- Remote Apple Screen Time management from Android
+- Remote access to a personally owned iPhone
+- Repurposing an unused iPhone
+- Mixed Apple and Android households
+- Potential reuse of iPhones with damaged displays
+- Remote accessibility and assistive interaction
+- Homelab and self-hosting enthusiasts
+
+## Compatibility and Limitations
+
+The initial prototype has been tested with an iPhone 13.
+
+Additional iPhone models, USB-C devices and devices
+with damaged displays require further validation.
+
+The device must be capable of booting, completing
+initial configuration, providing external video output
+and establishing Bluetooth connectivity.
+
+The owner's known device passcode is required.
+
+This project does not bypass Activation Lock,
+unknown passcodes or other Apple security mechanisms.
+
+## Security
+
+- Private, self-hosted deployment
+- Authenticated HTTPS access
+- Remote connectivity through WireGuard VPN
+- No public port forwarding required
+- No jailbreak or modification of iOS
+- No storage of iPhone passcodes in project configuration
+
+## Project Status
+
+### Working Prototype
+
+- [x] HDMI screen capture
+- [x] Bluetooth HID emulation
+- [x] Remote unlocking and navigation
+- [x] Android PWA installation
+- [x] Touch and scroll gestures
+- [x] Automatic Bluetooth reconnection
+- [x] Secure remote connectivity
+- [x] On-demand video capture
+- [ ] Final end-to-end Screen Time approval validation
+- [ ] Reproducible installation scripts
+- [ ] Full source code release
+- [ ] Installation documentation
+- [ ] Demonstration video
+- [ ] Additional device compatibility testing
+
+## Acknowledgments
+
+The Bluetooth HID implementation builds upon
+[Ghosthand](https://github.com/orange0730/Ghosthand).
+
+Thanks to the developers and communities behind
+Proxmox, Ubuntu, BlueZ, uStreamer, Flask, Nginx,
+systemd and WireGuard.
+
+## Author
+
+**Prakash Ramamurthy**
+
+Solution Architect | Cloud & DevOps Engineer
+
+[GitHub Profile](https://github.com/pkshpr29)
+
+---
+
+**Build. Experiment. Innovate.**
