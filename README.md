@@ -5,6 +5,19 @@
 > Your Android stays in your pocket.
 > Your iPhone stays at home.
 
+<h2 align="center">iPhone in Action — on Android</h2>
+
+<p align="center">
+  <img src="demo1.jpeg" width="240" alt="Remote iPhone home screen"/>
+  <img src="demo2.jpeg" width="240" alt="Remote navigation controls"/>
+  <img src="demo4.jpeg" width="240" alt="Remote keyboard controls"/>
+</p>
+
+<p align="center">
+  <em>Actual screenshots captured on a Google Pixel 9 Pro XL
+  remotely controlling an iPhone 13.</em>
+</p>
+
 ## Overview
 
 iPhone Inside Android is a self-hosted remote control
